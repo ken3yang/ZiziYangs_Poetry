@@ -1,0 +1,16 @@
+title: Zizi Yang's Poems
+description: Poems and field notes from Aotearoa.
+timezone: Pacific/Auckland
+markdown: kramdown
+
+collections:
+  poems:
+    output: true
+    permalink: /:collection/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: poems
+    values:
+      layout: poem

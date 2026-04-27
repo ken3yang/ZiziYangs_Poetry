@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% assign poems = site.poems | sort: "date" | reverse %}
+<main class="container">
+  <header class="page-header">
+    <h1>{{ site.title }}</h1>
+    {% assign intro = content | strip_html | strip %}
+    {% if intro != "" %}
+      <p>{{ intro }}</p>
+    {% endif %}
+  </header>
+
+  <div class="poem-list">
+    {% for poem in poems %}
+      <article class="poem-item">
+        <header class="poem-item-header">
+          <h2><a href="{{ poem.url | relative_url }}">{{ poem.title }}</a></h2>
+          <p>{{ poem.date | date: "%d %b %Y" }}</p>
+        </header>
+        <div class="poem-item-content">
+          {{ poem.content }}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</main>

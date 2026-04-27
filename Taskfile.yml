@@ -1,0 +1,13 @@
+version: "3"
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+    silent: true
+
+  run:
+    desc: Preview the Jekyll site locally
+    cmds:
+      - bundle install && bundle exec jekyll serve --host 127.0.0.1 --livereload
