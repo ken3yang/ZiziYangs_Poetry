@@ -7,7 +7,15 @@ tasks:
       - task --list
     silent: true
 
+  clean:
+    desc: Remove generated Jekyll output and cache
+    cmds:
+      - rm -rf _site .jekyll-cache
+
   run:
     desc: Preview the Jekyll site locally
+    deps:
+      - clean
     cmds:
-      - bundle install && bundle exec jekyll serve --host 127.0.0.1 --livereload
+      - bundle install
+      - bundle exec jekyll serve --host 127.0.0.1 --livereload

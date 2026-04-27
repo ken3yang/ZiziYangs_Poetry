@@ -5,9 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
     <meta name="description" content="{{ page.summary | default: site.description | escape }}">
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("theme");
+          if (theme === "light" || theme === "dark") {
+            document.documentElement.dataset.theme = theme;
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   </head>
   <body>
+    <div class="site-controls">
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+      </button>
+    </div>
     {{ content }}
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var button = document.querySelector(".theme-toggle");
+        var media = window.matchMedia("(prefers-color-scheme: dark)");
+
+        function currentTheme() {
+          if (root.dataset.theme === "light" || root.dataset.theme === "dark") {
+            return root.dataset.theme;
+          }
+          return media.matches ? "dark" : "light";
+        }
+
+        function render() {
+          var dark = currentTheme() === "dark";
+          button.dataset.theme = dark ? "dark" : "light";
+          button.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        button.addEventListener("click", function () {
+          var next = currentTheme() === "dark" ? "light" : "dark";
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+          render();
+        });
+
+        if (typeof media.addEventListener === "function") {
+          media.addEventListener("change", render);
+        } else if (typeof media.addListener === "function") {
+          media.addListener(render);
+        }
+
+        render();
+      })();
+    </script>
   </body>
 </html>
